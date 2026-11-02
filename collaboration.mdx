@@ -1,0 +1,235 @@
+---
+title: Collaboration Guide
+description: Understand how to work with teammates, assign responsibilities, and keep everyone aligned. Use this guide to document shared workflows and coordination best practices.
+---
+
+## Overview
+
+Use this guide to document how your team collaborates on shared work in Sam's Projects. It gives you a starter structure for roles, access, feedback, handoffs, and updates so you can keep work moving without confusion.
+
+This is a starter kit template, so you can adapt every example to match your own process. The goal is to help you define a calm, repeatable workflow that makes it easy for teammates to stay aligned and contribute with confidence.
+
+<Callout kind="info">
+
+Treat this page as a living reference. As your team grows, update roles, access rules, and review steps so the guide stays accurate.
+
+</Callout>
+
+## Team structure
+
+Start by defining who owns what. Clear ownership reduces duplicate work and helps you know who to contact when questions come up.
+
+<Columns cols={2}>
+  <Card title="Owner" icon="shield" href="#team-roles">
+    Sets priorities, approves final decisions, and keeps the workflow consistent.
+  </Card>
+  <Card title="Contributor" icon="users" href="#collaborative-workflows">
+    Drafts content, updates tasks, and shares progress with the rest of the team.
+  </Card>
+  <Card title="Reviewer" icon="check-circle" href="#comments-and-feedback">
+    Gives feedback, checks accuracy, and confirms the work is ready to move forward.
+  </Card>
+  <Card title="Coordinator" icon="settings" href="#handoffs-and-updates">
+    Tracks handoffs, keeps timelines visible, and follows up when work is waiting.
+  </Card>
+</Columns>
+
+### Team roles
+
+Use roles to make responsibilities explicit. A small team may combine several roles into one person, while a larger team may split them across departments.
+
+| Role | Main responsibility | Best when you need |
+|------|---------------------|-------------------|
+| Owner | Final approval and direction | A clear decision-maker |
+| Contributor | Drafting and execution | Fast progress on shared tasks |
+| Reviewer | Quality checks and feedback | Another set of eyes |
+| Coordinator | Scheduling and follow-through | Reliable handoffs |
+
+## Shared access and permissions
+
+Decide who can view, edit, and publish. Shared access should be wide enough to support collaboration, but narrow enough to avoid accidental changes.
+
+<Tabs>
+  <Tab title="View only" icon="eye">
+
+Use this access level for stakeholders who need visibility without editing rights. It works well for leaders, clients, and occasional reviewers.
+
+  </Tab>
+  <Tab title="Edit" icon="pencil">
+
+Use edit access for teammates who actively draft, revise, or maintain documentation. Keep this group limited to people who need direct control.
+
+  </Tab>
+  <Tab title="Admin" icon="lock">
+
+Use admin access for the smallest possible group. Admins should manage permissions, structure, and publishing settings.
+
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ```javascript
+  const teamInvite = {
+    email: "maya@school.example.com",
+    role: "editor",
+    workspace: "lesson-plans"
+  };
+
+  await fetch("https://api.example.com/workspaces/lesson-plans/invitations", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer YOUR_TOKEN"
+    },
+    body: JSON.stringify(teamInvite)
+  });
+  ```
+  ```python
+  import requests
+
+  payload = {
+      "email": "maya@school.example.com",
+      "role": "editor",
+      "workspace": "lesson-plans",
+  }
+
+  response = requests.post(
+      "https://api.example.com/workspaces/lesson-plans/invitations",
+      headers={
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_TOKEN",
+      },
+      json=payload,
+  )
+  ```
+  ```bash
+  curl -X POST "https://api.example.com/workspaces/lesson-plans/invitations" \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -d '{
+      "email": "maya@school.example.com",
+      "role": "editor",
+      "workspace": "lesson-plans"
+    }'
+  ```
+</CodeGroup>
+
+## Comments and feedback
+
+Good feedback is specific, actionable, and respectful. Ask reviewers to comment on what needs to change, why it matters, and whether the change is blocking or optional.
+
+<Steps>
+  <Step title="Leave context" icon="message-circle">
+    Explain what changed, what you are unsure about, and what kind of input you need.
+  </Step>
+  <Step title="Tag the right people" icon="users">
+    Invite only the teammates who can answer the question or approve the next step.
+  </Step>
+  <Step title="Capture decisions" icon="check-circle">
+    Record the final choice in the document so future readers do not need to ask again.
+  </Step>
+</Steps>
+
+You can also standardize comments with a simple format:
+
+```markdown
+- What changed: Updated the weekly planning section
+- Why it changed: The old version was too long
+- What I need: A quick review for clarity and accuracy
+- Deadline: Friday at 3:00 PM
+```
+
+<Callout kind="tip">
+
+If feedback is taking too long, set a clear review window. A 24-hour turnaround is often enough for routine updates.
+
+</Callout>
+
+## Collaborative workflows
+
+Use a repeatable workflow so teammates know what happens next. A shared pattern makes it easier to coordinate work across planning, writing, review, and publishing.
+
+<Tabs>
+  <Tab title="Small team" icon="users">
+
+One person can draft and review, with a second person giving final approval. This works best when you need speed and have a small number of changes.
+
+  </Tab>
+  <Tab title="Cross-functional" icon="layers">
+
+Assign an owner for content, a reviewer for accuracy, and a coordinator for timing. This keeps product, support, and operations aligned.
+
+  </Tab>
+  <Tab title="High-volume" icon="rocket">
+
+Use a queue, a review checklist, and a publish schedule. This helps you process many updates without missing details.
+
+  </Tab>
+</Tabs>
+
+A simple workflow might look like this:
+
+```mermaid
+graph LR
+    A[Draft] --> B[Review]
+    B --> C[Approve]
+    C --> D[Publish]
+```
+
+## Handoffs and updates
+
+Handoffs work best when the next person has enough context to continue without guessing. Include the current status, the owner, the deadline, and any blockers.
+
+Use a short update template to keep handoffs consistent:
+
+```markdown
+Status: Ready for review
+Owner: Sam
+Next step: Confirm accuracy and approve
+Blockers: Waiting on final copy
+Due: Thursday afternoon
+```
+
+<ExpandableGroup>
+  <Expandable title="What should every handoff include?" default-open="true">
+    Include the current task, the next owner, the due date, and anything that could slow the work down.
+  </Expandable>
+  <Expandable title="How do you keep updates readable?" default-open="false">
+    Keep them short, use one topic per update, and avoid burying the next action in long paragraphs.
+  </Expandable>
+  <Expandable title="When should you escalate?" default-open="false">
+    Escalate when a blocker affects timing, scope, or quality, or when the next owner cannot proceed safely.
+  </Expandable>
+</ExpandableGroup>
+
+<Board title="Collaboration workflow">
+  <BoardColumn title="To do" color="0" icon="circle-dot">
+    <BoardCard title="Assign owner" description="Confirm who leads the document or task." />
+    <BoardCard title="Grant access" description="Add the right editors and reviewers." />
+  </BoardColumn>
+  <BoardColumn title="In progress" color="1" icon="loader">
+    <BoardCard title="Draft content" description="Create the first version with clear context." />
+    <BoardCard title="Collect feedback" description="Gather comments and resolve open questions." />
+  </BoardColumn>
+  <BoardColumn title="Done" color="2" icon="check-circle">
+    <BoardCard title="Publish update" description="Record the final decision and share it with the team." />
+  </BoardColumn>
+</Board>
+
+## Best practices
+
+Keep your collaboration rules simple enough that people actually use them. When the process feels lightweight, teammates are more likely to share updates early and ask for help before work gets stuck.
+
+A few habits make a big difference:
+
+- Write down ownership before the work starts.
+- Keep permissions limited to the people who need them.
+- Ask for feedback with clear questions.
+- Close the loop after every handoff.
+- Record decisions where everyone can find them later.
+
+<Callout kind="success">
+
+If you make collaboration visible, you make it easier to trust. Clear roles, short updates, and predictable handoffs help your team move together.
+
+</Callout>

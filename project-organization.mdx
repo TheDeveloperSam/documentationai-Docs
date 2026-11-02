@@ -1,0 +1,242 @@
+---
+title: Project Organization
+description: Learn how to structure projects, spaces, and documentation so everything stays easy to find. This guide covers practical organization patterns for teams and growing workspaces.
+---
+
+## Overview
+
+Sam's Projects gives you a place to organize work without turning every page into a maze. This starter kit shows one practical way to structure projects, spaces, and documentation so your team can find the right content quickly.
+
+Use this guide as a template. You can rename sections, add pages, or split topics based on your own workflow. The goal is to make your content easy to scan, easy to maintain, and easy to expand over time.
+
+<Callout kind="info">
+
+This is a starter kit template. Adapt the structure, names, and examples to match your own team, product, or workspace.
+
+</Callout>
+
+## Core organization patterns
+
+A clear structure usually starts with a small set of stable sections. For most teams, that means grouping content by purpose instead of by the order it was created. That keeps project notes, decisions, and references easy to revisit later.
+
+<Columns cols={3}>
+  <Card title="Project structure" icon="book-open" href="#project-structure">
+    
+    Group content by project, workspace, or initiative so people know where to look first.
+    
+  </Card>
+  <Card title="Naming conventions" icon="tag" href="#naming-conventions">
+    
+    Use consistent names for pages, folders, and files to reduce guesswork.
+    
+  </Card>
+  <Card title="Document links" icon="link" href="#document-relationships">
+    
+    Connect related pages so readers can move from overview to detail without hunting.
+    
+  </Card>
+</Columns>
+
+## Project structure
+
+A simple project structure works best when it mirrors how your team thinks. You can organize by project, then by section, then by supporting documents. Keep the top level small so people do not have to choose between too many places.
+
+### Recommended layout
+
+<Steps>
+  <Step title="Create a home page" icon="home">
+    
+    Start with one overview page that explains what the project is, who it is for, and where to begin.
+    
+  </Step>
+  <Step title="Add core sections" icon="layout-grid">
+    
+    Use a few stable sections such as overview, setup, workflow, and references.
+    
+  </Step>
+  <Step title="Link supporting pages" icon="arrow-right">
+    
+    Place detailed notes, examples, and historical context in linked child pages.
+    
+  </Step>
+</Steps>
+
+You do not need a complex hierarchy to stay organized. A small number of pages with clear labels usually works better than many nested folders.
+
+## Folders and sections
+
+Folders and sections should answer one question: where does this content belong? If the answer is not obvious, the structure is probably too deep.
+
+<Tabs>
+  <Tab title="By project" icon="folder">
+    
+    Use this when each project has its own lifecycle and audience. Keep all related documents together under one project name.
+    
+    ```text
+    /projects
+      /summer-program
+      /reading-club
+      /curriculum-update
+    ```
+    
+  </Tab>
+  <Tab title="By function" icon="settings">
+    
+    Use this when multiple projects share the same kinds of documents. This works well for templates, policies, and reusable references.
+    
+    ```text
+    /guides
+    /policies
+    /templates
+    /references
+    ```
+    
+  </Tab>
+  <Tab title="By audience" icon="users">
+    
+    Use this when different readers need different levels of detail. For example, you can separate staff notes from public documentation.
+    
+    ```text
+    /staff
+    /students
+    /admins
+    ```
+    
+  </Tab>
+</Tabs>
+
+## Naming conventions
+
+Consistent names help people predict where content lives. Choose one style and use it everywhere. That includes page titles, file names, section headings, and linked resources.
+
+<CodeGroup tabs="Markdown,Folder names,File names">
+  ```markdown
+  # Good examples
+
+  ## Project Overview
+  ## Weekly Notes
+  ## Setup Checklist
+  ```
+  ```text
+  project-overview
+  weekly-notes
+  setup-checklist
+  ```
+  ```text
+  project-overview.mdx
+  weekly-notes.mdx
+  setup-checklist.mdx
+  ```
+</CodeGroup>
+
+When you name pages, avoid vague labels like “Misc” or “Stuff.” Instead, use names that describe the purpose of the page. Readers should be able to guess the contents before they open it.
+
+<Callout kind="tip">
+
+If you expect a page to grow, choose a broader name up front. That saves you from renaming and relinking later.
+
+</Callout>
+
+## Document relationships
+
+Good documentation rarely lives alone. Most pages should connect to a parent page, a related page, or a next step. Those relationships help readers move through your content in a predictable way.
+
+### Use these relationship patterns
+
+| Relationship | What it does | Example |
+|--------------|--------------|---------|
+| Parent page | Gives the big picture | Project overview |
+| Child page | Adds detail | Setup checklist |
+| Related page | Covers a sibling topic | Style guide |
+| Reference page | Stores stable facts | Team contacts |
+
+A useful rule is to keep one page focused on one job. If a page starts mixing setup steps, decision logs, and policy notes, split it into separate documents and link them together.
+
+### Example organization map
+
+```mermaid
+graph LR
+    A[Project Home] --> B[Setup Guide]
+    A --> C[Process Notes]
+    A --> D[Reference Docs]
+    C --> E[Meeting Notes]
+```
+
+## Keeping content organized
+
+Organization is not a one-time task. You keep it healthy by reviewing pages regularly, removing duplicates, and moving outdated content out of the way.
+
+<Steps>
+  <Step title="Review older pages" icon="search">
+    
+    Check for pages that no longer match current processes or project names.
+    
+  </Step>
+  <Step title="Archive stale content" icon="archive">
+    
+    Move outdated documents into an archive section instead of deleting them without context.
+    
+  </Step>
+  <Step title="Update links" icon="refresh-cw">
+    
+    Make sure related pages still point to the right place after you rename or move content.
+    
+  </Step>
+  <Step title="Keep templates simple" icon="file-text">
+    
+    Use reusable templates for recurring page types so new content starts organized.
+    
+  </Step>
+</Steps>
+
+## Practical example
+
+Here is a simple starter structure you can customize for your own workspace.
+
+```text
+/Project Home
+  /Overview
+  /Plans
+  /Notes
+  /References
+  /Archive
+```
+
+That layout keeps the most important material close together while still leaving room for growth. It also makes it easier for new teammates to learn the system quickly.
+
+## Common mistakes to avoid
+
+- Putting everything on one page until it becomes hard to scan
+- Using unclear names that only make sense to the original author
+- Nesting folders too deeply
+- Leaving old pages linked from the main navigation
+- Mixing permanent references with temporary notes
+
+<Expandable title="How do I know if my structure is too complicated?" default-open="false">
+
+If people have to ask where something belongs, the structure is probably too complex. Simplify the top level, use clearer names, and reduce the number of places a new page can go.
+
+</Expandable>
+
+<Expandable title="What should I do first when organizing an existing workspace?" default-open="false">
+
+Start by identifying the most important pages, then group related content around them. After that, rename unclear pages and archive anything that is no longer used.
+
+</Expandable>
+
+## Next steps
+
+Use this guide as a starting point, then adjust it to fit your team size and workflow. The best structure is the one your team can maintain without extra effort.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart" horizontal>
+    
+    Learn the fastest way to set up a new workspace.
+    
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication" horizontal>
+    
+    Review how access and security fit into your documentation flow.
+    
+  </Card>
+</Columns>

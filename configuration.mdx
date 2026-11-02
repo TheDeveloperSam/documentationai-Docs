@@ -1,0 +1,332 @@
+---
+title: Configuration
+description: Customize workspace settings, preferences, and default behaviors to match your team’s needs. This page is for administrators and power users who want to fine-tune the experience.
+---
+
+## Overview
+
+Use this page to tailor Sam's Projects for your team. You can adjust workspace settings, user preferences, defaults, templates, notifications, and access controls so the experience matches how your group works.
+
+<Callout kind="info">
+
+This is a starter kit template. Replace sample values, labels, and policy choices with the conventions your organization uses.
+
+</Callout>
+
+## Configuration areas
+
+<Columns cols={3}>
+  <Card title="Workspace settings" icon="settings" href="#workspace-settings">
+
+Manage the name, branding, timezone, and behavior defaults for the whole workspace.
+
+  </Card>
+  <Card title="User preferences" icon="users" href="#user-preferences">
+
+Let each person tune their own view, notification timing, and productivity preferences.
+
+  </Card>
+  <Card title="Permissions and access" icon="shield" href="#permissions-and-access">
+
+Control who can view, edit, approve, or administer sensitive settings.
+
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Defaults and templates" icon="book-open" href="#defaults-and-templates" horizontal>
+
+Preload common settings so new projects and teams start with the right structure.
+
+  </Card>
+  <Card title="Notifications" icon="zap" href="#notifications" horizontal>
+
+Choose which events trigger alerts, digests, or quiet-mode behavior.
+
+  </Card>
+</Columns>
+
+## Workspace settings
+
+Workspace settings shape the shared experience for everyone in Sam's Projects. These settings are usually managed by admins and should stay stable unless your team changes process, schedule, or ownership.
+
+### Common settings
+
+| Setting | What it controls | Typical example |
+| --- | --- | --- |
+| Workspace name | The label shown in headers and emails | Sam's Projects |
+| Timezone | Dates, reminders, and schedules | `America/New_York` |
+| Language | Default UI language | English |
+| Week starts on | Calendar and planning views | Monday |
+| Branding color | Accent color for shared surfaces | `#37684f` |
+
+### Example workspace configuration
+
+Use a single source of truth for your defaults so project templates and automations stay consistent.
+
+<CodeGroup tabs="JSON,YAML" show-lines={true}>
+  ```json
+  {
+    "workspaceName": "Sam's Projects",
+    "timezone": "America/New_York",
+    "weekStartsOn": "monday",
+    "branding": {
+      "accentColor": "#37684f"
+    },
+    "defaults": {
+      "taskVisibility": "workspace",
+      "commentingEnabled": true
+    }
+  }
+  ```
+  ```yaml
+  workspaceName: Sam's Projects
+  timezone: America/New_York
+  weekStartsOn: monday
+  branding:
+    accentColor: "#37684f"
+  defaults:
+    taskVisibility: workspace
+    commentingEnabled: true
+  ```
+</CodeGroup>
+
+## User preferences
+
+User preferences let each person work comfortably without changing the shared workspace behavior. Keep these settings lightweight so they do not compete with admin-level controls.
+
+<Tabs>
+  <Tab title="Notifications" icon="bell">
+
+People can choose how often they receive alerts for assignments, mentions, and due dates.
+
+````bash
+sam-projects preferences set \
+  --mentions immediate \
+  --due-dates daily \
+  --digest 08:00
+````
+
+  </Tab>
+  <Tab title="Appearance" icon="monitor">
+
+Users can choose compact density, reduced motion, or a theme that fits their workflow.
+
+````json
+{
+  "theme": "light",
+  "density": "comfortable",
+  "reduceMotion": false
+}
+````
+
+  </Tab>
+  <Tab title="Accessibility" icon="help-circle">
+
+Offer high-contrast text, larger spacing, and keyboard-friendly navigation when needed.
+
+````json
+{
+  "highContrast": true,
+  "fontSize": "large",
+  "keyboardShortcuts": true
+}
+````
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+
+If you support team-managed preferences, define which settings are personal and which ones are enforced by policy. That prevents confusion later.
+
+</Callout>
+
+## Defaults and templates
+
+Defaults help new projects start with the right structure. Templates save time by preloading fields, labels, or workflow stages that your team uses often.
+
+### Recommended defaults
+
+1. Create a default project template for new workspaces.
+2. Preselect common labels, categories, and status values.
+3. Set a sensible due-date rule for recurring tasks.
+4. Add a welcome note that explains the first step.
+5. Review defaults every quarter so they stay current.
+
+### Example template payload
+
+<CodeGroup tabs="JavaScript,Bash" show-lines={true}>
+  ```javascript
+  const template = {
+    name: "Weekly Planning",
+    description: "Starter template for recurring team planning",
+    fields: [
+      { key: "owner", type: "single-select", required: true },
+      { key: "priority", type: "single-select", required: true },
+      { key: "notes", type: "long-text", required: false }
+    ],
+    workflow: {
+      stages: ["Draft", "Review", "Ready"]
+    },
+    defaults: {
+      priority: "medium",
+      stage: "Draft"
+    }
+  };
+
+  export default template;
+  ```
+  ```bash
+  sam-projects templates create \
+    --name "Weekly Planning" \
+    --stage "Draft" \
+    --default-priority medium
+  ```
+</CodeGroup>
+
+## Notifications
+
+Notifications should be useful, timely, and easy to control. Aim for clear rules so people know what deserves attention right away and what can wait for a summary.
+
+### Notification model
+
+| Event | Delivery option | Suggested default |
+| --- | --- | --- |
+| Direct mention | Instant | On |
+| Assignment | Instant | On |
+| Due date reminder | Digest | On |
+| Status change | Digest | Off |
+| Admin announcement | Email | On |
+
+### Example policy
+
+```json
+{
+  "notifications": {
+    "mentions": "instant",
+    "assignments": "instant",
+    "dueDateReminders": "daily",
+    "statusChanges": "digest",
+    "adminAnnouncements": "email"
+  }
+}
+```
+
+## Permissions and access
+
+Permissions determine who can change settings, view sensitive data, and manage members. Keep the model simple and review it often so access stays aligned with responsibility.
+
+### Common roles
+
+| Role | Can view settings | Can edit workspace settings | Can manage members |
+| --- | --- | --- | --- |
+| Viewer | Yes | No | No |
+| Member | Yes | No | No |
+| Manager | Yes | Limited | No |
+| Admin | Yes | Yes | Yes |
+
+### Access checklist
+
+- Give admins the smallest set of people who truly need control.
+- Use role-based access instead of manual one-off exceptions.
+- Audit permissions after staffing changes.
+- Separate content editing from billing or security management.
+- Document escalation steps for sensitive requests.
+
+<Expandable title="Advanced access controls" default-open="false">
+
+You can extend permissions with custom groups, temporary access, and approval gates. Use these options when your team needs tighter control over workspace-wide changes.
+
+````json
+{
+  "accessControl": {
+    "customGroups": true,
+    "temporaryAccess": true,
+    "approvalRequiredFor": ["billing", "memberRemoval", "branding"]
+  }
+}
+````
+
+</Expandable>
+
+## Setup workflow
+
+<Steps>
+  <Step title="Review your defaults" icon="search">
+
+Identify the baseline settings you want every new project to inherit, including timezone, notifications, and templates.
+
+  </Step>
+  <Step title="Configure workspace options" icon="settings">
+
+Apply the shared values first so all users start from the same operating rules.
+
+  </Step>
+  <Step title="Set user preferences" icon="users">
+
+Decide which options each person can change without affecting the rest of the team.
+
+  </Step>
+  <Step title="Test permissions" icon="shield">
+
+Verify that admins, managers, and members see only the controls they should access.
+
+  </Step>
+</Steps>
+
+## Practical examples
+
+When you introduce configuration to a new team, start with one or two settings at a time. That makes it easier to confirm behavior before you roll out broader changes.
+
+<Board title="Configuration rollout">
+  <BoardColumn title="Planned" color="0" icon="circle-dot">
+    <BoardCard title="Review timezone" description="Confirm the default schedule aligns with team hours" icon="clock" dueDate="2026-01-15" />
+    <BoardCard title="Draft template" description="Prepare the first reusable project template" icon="book-open" />
+  </BoardColumn>
+  <BoardColumn title="In Progress" color="1" icon="loader">
+    <BoardCard title="Notification policy" description="Decide which alerts are instant versus digest" icon="zap" author="Admin team" />
+  </BoardColumn>
+  <BoardColumn title="Done" color="2" icon="check-circle">
+    <BoardCard title="Role audit" description="Verified current access levels" icon="shield" createdAt="2026-01-08" />
+  </BoardColumn>
+</Board>
+
+## Troubleshooting
+
+If settings do not behave as expected, check the order of precedence first. Workspace defaults usually apply before user preferences, and explicit policy rules usually override both.
+
+<Expandable title="Why do users see different defaults?" default-open="true">
+
+Users may see different values if a personal preference overrides a workspace default, or if a template was copied from another project with its own settings.
+
+</Expandable>
+
+<Expandable title="Why are some settings locked?" default-open="false">
+
+Locked settings usually come from an admin policy. This prevents local changes from affecting compliance, safety, or shared workflows.
+
+</Expandable>
+
+<Expandable title="How do I reset a configuration?" default-open="false">
+
+Reset the affected setting to its workspace default, then reapply the correct template or policy value if needed.
+
+</Expandable>
+
+## Next steps
+
+Choose the section that matches what you want to refine next.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+
+Set up your workspace with a guided first pass.
+
+  </Card>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+
+Review the product overview before you tune settings.
+
+  </Card>
+</Columns>

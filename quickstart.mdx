@@ -1,0 +1,239 @@
+---
+title: Quickstart
+description: Set up your workspace and get to a first successful use case fast. This page helps new users move from sign-in to managing their first project with minimal friction.
+---
+
+## Quickstart
+
+Welcome to the starter kit for Sam's Projects. This page helps you move from account access to your first workspace, first project, and a simple daily workflow.
+
+<Callout kind="info">
+
+This is a template page you can customize for your own product, naming, and workflows.
+
+</Callout>
+
+## Before you begin
+
+You only need a working account, a workspace name, and a project title to get started. If your product uses invitations, make sure you have the invite link or login method ready before you begin.
+
+<Columns cols={2}>
+  <Card title="Sign in" icon="lock" href="/authentication">
+    Confirm your account access and open the app.
+  </Card>
+  <Card title="Workspace setup" icon="settings" href="#first-workspace-setup">
+    Create the place where your projects will live.
+  </Card>
+  <Card title="First project" icon="book-open" href="#create-your-first-project">
+    Add a real project so you can see the flow end to end.
+  </Card>
+  <Card title="Starter workflow" icon="zap" href="#starter-workflow">
+    Learn the repeatable routine you can use every day.
+  </Card>
+</Columns>
+
+## Sign in to your account
+
+Start by signing in with the method your team uses. That may be email and password, a magic link, or a single sign-on flow. Use the method that matches your organization so your workspace settings and project data load correctly.
+
+<Tabs>
+  <Tab title="Email and password" icon="mail">
+  
+    Open the sign-in page and enter the email address tied to your account.
+    
+    ```bash
+    curl -X POST "https://auth.example.com/sign-in" \
+      -H "Content-Type: application/json" \
+      -d '{"email":"jordan@example.com","password":"example-password-123"}'
+    ```
+  
+  </Tab>
+  <Tab title="Magic link" icon="link">
+  
+    Request a sign-in link, then open the email on the same device or a trusted browser session.
+    
+    ```bash
+    curl -X POST "https://auth.example.com/magic-link" \
+      -H "Content-Type: application/json" \
+      -d '{"email":"jordan@example.com"}'
+    ```
+  
+  </Tab>
+  <Tab title="Single sign-on" icon="shield">
+  
+    If your organization uses single sign-on, follow the provider prompt and return to the app after approval.
+    
+    ```bash
+    curl -X POST "https://auth.example.com/sso/start" \
+      -H "Content-Type: application/json" \
+      -d '{"organization":"northstar-school"}'
+    ```
+  
+  </Tab>
+</Tabs>
+
+## Set up your first workspace
+
+A workspace is the container for your projects, team members, and shared settings. Give it a clear name that matches the group of people who will use it. Keep the first setup simple so you can start working right away and refine settings later.
+
+<Steps>
+  <Step title="Create the workspace" icon="folder-plus">
+  
+    Choose a name that is easy to recognize, such as `Grade 5 Team` or `Spring Planning`. Add a short description if your product supports one.
+    
+  </Step>
+  <Step title="Invite your team" icon="users">
+  
+    Add the people who need access on day one. If your product supports roles, assign the most limited role that still lets them do their work.
+    
+  </Step>
+  <Step title="Set your defaults" icon="settings">
+  
+    Pick the default timezone, notification preferences, and project visibility settings that fit your workflow.
+    
+  </Step>
+  <Step title="Save and open the dashboard" icon="check-circle">
+  
+    Confirm the workspace settings, then return to the main dashboard so you can create your first project.
+    
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+If you manage more than one team, use a naming pattern that makes workspaces easy to scan later, such as location, group, or term name.
+
+</Callout>
+
+## Create your first project
+
+Your first project should be small enough to finish quickly, but real enough to be useful. A simple project lets you verify navigation, editing, and collaboration without needing a large amount of setup.
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ```javascript
+  const response = await fetch("https://api.example.com/projects", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer YOUR_API_TOKEN"
+    },
+    body: JSON.stringify({
+      name: "Spring Planning",
+      workspaceId: "ws_20481",
+      status: "active"
+    })
+  });
+
+  const project = await response.json();
+  console.log(project.id);
+  ```
+  ```python
+  import requests
+
+  response = requests.post(
+      "https://api.example.com/projects",
+      headers={
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_API_TOKEN"
+      },
+      json={
+          "name": "Spring Planning",
+          "workspaceId": "ws_20481",
+          "status": "active"
+      }
+  )
+
+  project = response.json()
+  print(project["id"])
+  ```
+  ```bash
+  curl -X POST "https://api.example.com/projects" \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer YOUR_API_TOKEN" \
+    -d '{
+      "name": "Spring Planning",
+      "workspaceId": "ws_20481",
+      "status": "active"
+    }'
+  ```
+</CodeGroup>
+
+### Recommended first project fields
+
+| Field | Purpose | Example |
+|-------|---------|---------|
+| Name | The visible project title | Spring Planning |
+| Workspace | The group that owns the project | Grade 5 Team |
+| Status | The current lifecycle stage | Active |
+| Owner | The person responsible for updates | Jordan Lee |
+
+## Learn the basic navigation
+
+Most starter workflows use the same few places in the app: the dashboard, the project list, and the project detail page. Learn these areas first so you can move quickly without hunting for settings.
+
+<Board title="Starter workflow">
+  <BoardColumn title="To do" color="0" icon="circle-dot">
+    <BoardCard title="Sign in" description="Open your account and confirm access." icon="lock" dueDate="2026-01-10" />
+    <BoardCard title="Create workspace" description="Set up the shared home for your projects." icon="folder-plus" />
+  </BoardColumn>
+  <BoardColumn title="In progress" color="1" icon="loader">
+    <BoardCard title="Add first project" description="Create one real project you can use today." icon="book-open" />
+  </BoardColumn>
+  <BoardColumn title="Done" color="2" icon="check-circle">
+    <BoardCard title="Review dashboard" description="Find the main areas and confirm the layout." icon="layout-dashboard" />
+  </BoardColumn>
+</Board>
+
+### Where to look first
+
+- **Dashboard:** shows recent activity and quick actions.
+- **Projects:** lists the work you have created.
+- **Settings:** holds workspace defaults, members, and permissions.
+- **Notifications:** helps you stay aware of changes without checking every project manually.
+
+## Starter workflow
+
+Use this lightweight workflow for your first session:
+
+1. Sign in and confirm you are in the correct account.
+2. Create or open a workspace.
+3. Add a single project with a clear name.
+4. Check the dashboard and project list.
+5. Make one small update so you can confirm edits work as expected.
+
+<ExpandableGroup>
+  <Expandable title="What if I do not see the right workspace?" default-open="true" title-type="h3">
+  
+    Refresh the page, confirm your account, and check whether you have switched organizations or profiles.
+    
+  </Expandable>
+  <Expandable title="What should I name my first project?" default-open="false" title-type="h3">
+  
+    Use a name that describes the work clearly, such as a date range, team name, or initiative title.
+    
+  </Expandable>
+  <Expandable title="How do I keep setup simple?" default-open="false" title-type="h3">
+  
+    Start with the minimum settings you need today. You can always refine permissions, categories, and automations later.
+    
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+
+Once your first project is in place, you have a working baseline. From there, you can customize the template to match your own product and onboarding flow.
+
+</Callout>
+
+## Next steps
+
+After you complete the quickstart, move on to the deeper pages that explain authentication, configuration, and everyday usage. Keep your first project small, then build from what you learned.
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Learn how sign-in and access control work in more detail.
+  </Card>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Review the landing-page style overview for the documentation set.
+  </Card>
+</Columns>

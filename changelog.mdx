@@ -1,0 +1,202 @@
+---
+title: Changelog
+description: Review recent updates, improvements, and fixes in Sam's Projects. Keep track of what changed and how new releases may affect your team.
+---
+
+## Overview
+
+Use this changelog to review recent releases, feature updates, bug fixes, behavior changes, and migration notes for Sam's Projects. This page is a starter kit template, so you can adapt the dates, version numbers, and release notes to match your own rollout process.
+
+<Callout kind="info">
+
+Treat this page as a living record. Keep the newest release at the top, and note any changes that affect workflows, permissions, or saved settings.
+
+</Callout>
+
+## Recent releases
+
+<Update label="2026-11-02" description="v1.4.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added a release summary panel so you can scan the most important changes before reading details.
+- Added support for grouped notes, which helps you organize updates by feature area.
+- Improved the way release entries are displayed on smaller screens.
+
+## Improvements
+
+- Streamlined the change log layout for faster reading.
+- Reduced visual clutter by tightening spacing between sections.
+- Made headings easier to skim when you review multiple versions.
+
+## Bug Fixes
+
+- Fixed a display issue where long release titles could wrap awkwardly.
+- Fixed inconsistent spacing in empty release sections.
+
+## Migration Notes
+
+- No action is required for most teams.
+- If you use custom release templates, review your heading levels and spacing after upgrading.
+
+</Update>
+
+<Update label="2026-09-18" description="v1.3.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added a clearer structure for release notes, including separate areas for enhancements and fixes.
+- Added a simple review flow so editors can verify notes before publishing.
+
+## Improvements
+
+- Improved readability for teams that review changelogs during weekly planning.
+- Updated the release entry layout so important items appear earlier.
+
+## Bug Fixes
+
+- Fixed a rendering issue that could hide the last item in a long list.
+- Fixed an alignment problem in release cards when text was copied from external notes.
+
+## Behavior Changes
+
+- Release entries now emphasize the version summary first.
+- Empty sections are hidden automatically to keep the page compact.
+
+</Update>
+
+<Update label="2026-07-31" description="v1.2.0" tags={["improvement", "bugfix"]}>
+
+## Improvements
+
+- Updated the default changelog template so it is easier to customize for your own product.
+- Improved section labeling to support consistent release notes across teams.
+
+## Bug Fixes
+
+- Fixed a spacing issue that appeared when multiple releases were listed back to back.
+- Fixed a link style inconsistency in older entries.
+
+## Migration Notes
+
+- If you already maintain release history, you can copy your existing notes into the new format section by section.
+- Keep older versions intact so teams can compare behavior across releases.
+
+</Update>
+
+## What changed in practice
+
+The latest entries above show the pattern you should follow in your own documentation: lead with the version, explain what changed, and call out anything that may affect the way your team works. This makes it easier to separate routine improvements from updates that need extra attention.
+
+<Columns cols={3}>
+  <Card title="Feature updates" icon="zap" href="/introduction">
+    Track what was added, improved, or reworked in each release.
+  </Card>
+  <Card title="Bug fixes" icon="check-circle" href="/quickstart">
+    Record issues you resolved so teams can verify the fix.
+  </Card>
+  <Card title="Migration notes" icon="book-open" href="/authentication">
+    Explain any behavior changes that may require action.
+  </Card>
+</Columns>
+
+## Release workflow
+
+<Steps>
+  <Step title="Collect changes" icon="download">
+
+    Gather release notes from your team, including feature updates, bug fixes, and behavior changes.
+
+  </Step>
+  <Step title="Review impact" icon="shield">
+
+    Check whether any change affects setup, permissions, saved data, or user expectations.
+
+  </Step>
+  <Step title="Publish and link" icon="rocket">
+
+    Publish the release entry, then link to related documentation so readers can continue easily.
+
+  </Step>
+</Steps>
+
+## Example release note formats
+
+Use a consistent format so readers know where to find the information they need. You can write in short paragraphs, bullets, or a mix of both depending on the size of the release.
+
+<CodeGroup tabs="Markdown,JSON" show-lines={true}>
+
+```markdown
+## v1.5.0
+
+### New Features
+
+- Added a release digest for weekly reviews.
+- Added support for archived notes.
+
+### Bug Fixes
+
+- Fixed a spacing bug in long changelog entries.
+- Fixed a missing label in compact layouts.
+```
+
+```json
+{
+  "version": "v1.5.0",
+  "releasedAt": "2026-12-12",
+  "highlights": [
+    "Release digest for weekly reviews",
+    "Archived notes support",
+    "Spacing fixes for long entries"
+  ]
+}
+```
+
+</CodeGroup>
+
+## Release types
+
+<Tabs>
+  <Tab title="Feature release" icon="rocket">
+
+    Use this format when you add new capabilities or improve an existing workflow. Include what changed and why it matters.
+
+  </Tab>
+  <Tab title="Bug fix release" icon="x-circle">
+
+    Use this format when the main goal is stability. Focus on the problem, the fix, and whether users need to take action.
+
+  </Tab>
+  <Tab title="Maintenance release" icon="settings">
+
+    Use this format for cleanup, dependency updates, copy edits, or minor behavior tuning that does not change daily usage.
+
+  </Tab>
+</Tabs>
+
+## Best practices
+
+- Keep the newest release at the top.
+- Use short, scannable bullets for technical changes.
+- Separate improvements from breaking changes so teams can assess impact quickly.
+- Include migration notes whenever users may need to adjust a workflow.
+- Review the changelog regularly so old information does not drift from the product.
+
+<Callout kind="tip">
+
+If you are customizing this template, replace the sample release dates and version numbers with your own history, and keep the tone consistent across entries.
+
+</Callout>
+
+## Next steps
+
+If you want to turn this starter kit into a complete documentation set, add pages for setup, authentication, and configuration. Then link each release note to the pages that explain the change in more detail.
+
+<Expandable title="How to adapt this page" default-open="false">
+
+- Rename version labels to match your release process.
+- Add or remove sections based on your team’s review needs.
+- Keep behavior changes separate from bug fixes when a release affects workflows.
+- Use migration notes for any update that requires user action.
+
+</Expandable>
